@@ -38,16 +38,8 @@ npm test
 
 ## 发给别人用
 
-本机预览开着时，别人可以打开：
+任何人用电脑打开这个地址即可，不用安装，也不用你这台电脑一直开着：
 
-https://1fcea6bc3d4968.lhr.life
-
-同一 Wi-Fi 下也可以用：`http://192.168.1.15:4173`
-
-这条公网链接是隧道，电脑关机或关掉预览后会失效。要长期链接（关机也能打开），在项目目录登录一次 Vercel 后执行：
-
-```bash
-npx vercel --prod --yes
-```
+https://whwishyou-star.github.io/fangdaomingtian/
 
 不把 API Key 写进仓库或服务器。别人打开链接默认走本地收口，无需安装、无需 Key。
