@@ -230,34 +230,36 @@ export function App() {
 
           {screen === 'dump' && (
             <>
-              <div>
-                <p className="kicker">还在线</p>
-                <h2>还挂着什么？</h2>
-                <p className="hint">点一种今晚，或自己写。不用整理。</p>
+              <div className="grow">
+                <div className="intro">
+                  <p className="kicker">还在线</p>
+                  <h2>还挂着什么？</h2>
+                  <p className="hint">点一种今晚，或自己写。不用整理。</p>
+                </div>
+                <div className="scene-grid">
+                  {SCENES.map((scene) => (
+                    <button
+                      key={scene.id}
+                      type="button"
+                      className={`scene${sceneId === scene.id ? ' active' : ''}`}
+                      onClick={() => pickScene(scene.id)}
+                    >
+                      <strong>{scene.label}</strong>
+                      <span>{scene.blurb}</span>
+                    </button>
+                  ))}
+                </div>
+                <textarea
+                  ref={textareaRef}
+                  value={text}
+                  onChange={(e) => {
+                    setText(e.target.value)
+                    setSceneId(undefined)
+                  }}
+                  placeholder="比如：群还在跳、明天的 PPT 没做完、想再刷一会…"
+                />
+                {hint && <p className="err">{hint}</p>}
               </div>
-              <div className="scene-grid">
-                {SCENES.map((scene) => (
-                  <button
-                    key={scene.id}
-                    type="button"
-                    className={`scene${sceneId === scene.id ? ' active' : ''}`}
-                    onClick={() => pickScene(scene.id)}
-                  >
-                    <strong>{scene.label}</strong>
-                    <span>{scene.blurb}</span>
-                  </button>
-                ))}
-              </div>
-              <textarea
-                ref={textareaRef}
-                value={text}
-                onChange={(e) => {
-                  setText(e.target.value)
-                  setSceneId(undefined)
-                }}
-                placeholder="比如：群还在跳、明天的 PPT 没做完、想再刷一会…"
-              />
-              {hint && <p className="err">{hint}</p>}
               <div className="actions">
                 <button className="primary" onClick={() => void submit()}>
                   帮我放下
@@ -284,7 +286,7 @@ export function App() {
 
           {screen === 'result' && result && (
             <>
-              <div>
+              <div className="intro">
                 <p className="kicker">{source === 'llm' ? '模型收口' : '本地收口'}</p>
                 <h2>今天这样关。</h2>
               </div>
@@ -333,6 +335,7 @@ export function App() {
                 <p className="kicker">门已关上</p>
                 <h1>今天到此结束。</h1>
                 <p className="lead">已放到明天的，早上再说。</p>
+                <p className="hint">把屏幕扣下去。</p>
                 {result?.tomorrow.length ? (
                   <p className="meta dim">已收起 {result.tomorrow.length} 张便签</p>
                 ) : null}

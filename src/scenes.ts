@@ -23,7 +23,7 @@ export const SCENES: Scene[] = [
   {
     id: 'scroll',
     label: '停不下来',
-    blurb: '没有必须做完的',
+    blurb: '今晚不必再刷',
     text: '已经刷了很久短视频，明明困了还是想再看一条，手机放下又拿起来。',
   },
 ]
